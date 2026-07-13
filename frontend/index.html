@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marginalia — A Blog Platform</title>
+<meta name="description" content="A full-stack blog platform with posts and comments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <button class="nav__logo" id="logoBtn" type="button">Marginalia</button>
+    <nav class="nav__links" aria-label="Primary">
+      <button class="nav__link is-active" data-view="feed" type="button">Home</button>
+      <button class="nav__link" data-view="myPosts" type="button">My Posts</button>
+    </nav>
+    <div class="nav__right">
+      <button class="btn btn--primary btn--sm" id="newPostBtn" type="button">+ New post</button>
+      <button class="btn btn--ghost btn--sm" id="accountBtn" type="button">Log in</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== FEED ===================== -->
+  <section id="viewFeed" class="view">
+    <input type="search" id="searchInput" class="search-input" placeholder="Search posts…" aria-label="Search posts" />
+    <div id="feedList" aria-live="polite">
+      <p class="loading-note">Loading posts…</p>
+    </div>
+  </section>
+
+  <!-- ===================== POST DETAIL ===================== -->
+  <section id="viewPost" class="view" hidden>
+    <button class="back-link" id="backToFeedBtn" type="button">← Back to all posts</button>
+    <article id="postDetail" aria-live="polite"></article>
+
+    <div class="comments">
+      <h2 class="comments__title" id="commentsTitle">Comments</h2>
+      <form id="commentForm" class="comment-form" hidden>
+        <textarea id="commentInput" rows="3" placeholder="Add a comment…" required></textarea>
+        <button type="submit" class="btn btn--primary btn--sm">Post comment</button>
+      </form>
+      <p class="comment-login-note" id="commentLoginNote">
+        <button type="button" class="link-btn" id="commentLoginBtn">Log in</button> to join the discussion.
+      </p>
+      <div id="commentsList"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MY POSTS ===================== -->
+  <section id="viewMyPosts" class="view" hidden>
+    <h1 class="view__title">My posts</h1>
+    <div id="myPostsList" aria-live="polite"></div>
+  </section>
+
+</main>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+<div class="modal" id="authModal" hidden>
+  <div class="modal__card">
+    <button class="icon-btn modal__close" data-close-modal type="button" aria-label="Close">✕</button>
+    <p class="modal__eyebrow">account</p>
+    <h2 class="modal__title" id="authTitle">Log in</h2>
+
+    <form id="loginForm" class="form">
+      <div class="form__row">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="email" required />
+      </div>
+      <div class="form__row">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required />
+      </div>
+      <p class="form__status" id="loginStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn--primary btn--block">Log in</button>
+    </form>
+
+    <form id="registerForm" class="form" hidden>
+      <div class="form__row">
+        <label for="registerName">Name</label>
+        <input type="text" id="registerName" autocomplete="name" required />
+      </div>
+      <div class="form__row">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" autocomplete="email" required />
+      </div>
+      <div class="form__row">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" autocomplete="new-password" required minlength="6" />
+        <span class="form__hint">At least 6 characters</span>
+      </div>
+      <p class="form__status" id="registerStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn--primary btn--block">Create account</button>
+    </form>
+
+    <p class="modal__switch">
+      <span id="switchToRegisterWrap">New here? <button type="button" class="link-btn" id="switchToRegister">Create an account</button></span>
+      <span id="switchToLoginWrap" hidden>Already have an account? <button type="button" class="link-btn" id="switchToLogin">Log in</button></span>
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="postFormModal" hidden>
+  <div class="modal__card modal__card--wide">
+    <button class="icon-btn modal__close" data-close-modal type="button" aria-label="Close">✕</button>
+    <p class="modal__eyebrow" id="postFormEyebrow">write</p>
+    <h2 class="modal__title" id="postFormTitle">New post</h2>
+    <form id="postForm" class="form">
+      <input type="hidden" id="postId" />
+      <div class="form__row">
+        <label for="postTitle">Title</label>
+        <input type="text" id="postTitle" required />
+      </div>
+      <div class="form__row">
+        <label for="postContent">Content</label>
+        <textarea id="postContent" rows="10" required></textarea>
+      </div>
+      <p class="form__status" id="postFormStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn--primary btn--block" id="postFormSubmit">Publish</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
